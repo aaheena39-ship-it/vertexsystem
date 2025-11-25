@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Systems - Health & Viruses</title>
+    <!-- <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script src="js/bootstrap.bundle.min.js"></script> -->
+
+    <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+ 
+
+  <style>
+    :root{
+      --dna-1: #50C878;
+      --dna-2: #D0F0C0;
+      --rna-1: #D0F0C0;
+      --rna-2: #D0F0C0;
+      --muted:#50C878;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#D0F0C0 0%,#D0F0C0 60%);color:#D0F0C0}
+    a{color:var(--dna-1)}
+    .container-narrow{max-width:1150px;margin:0 auto;padding:24px}
+
+    /* NAV */
+    .navbar-custom{background:linear-gradient(90deg,var(--dna-1),#D0F0C0);box-shadow:0 10px 30px rgba(162, 195, 221, 0.08)}
+    .navbar-brand{color:#fff;font-weight:700}
+    .logo-dot{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#228B22);display:inline-block;margin-right:10px}
+    /* Show dropdown on hover */
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block;
+  margin-top: 0;
+}
+/* === Dropdown Menu Custom Colors === */
+.navbar-custom .dropdown-menu {
+  background: linear-gradient(135deg, #0b1224, #071227); /* dark navy/blueish gradient */
+  border: none;
+  border-radius: 10px;
+  padding: 8px 0;
+}
+
+/* Dropdown text style */
+.navbar-custom .dropdown-item {
+  color: #dff7fb; /* soft light cyan */
+  font-weight: 500;
+}
+
+/* Hover effect */
+.navbar-custom .dropdown-item:hover {
+  background-color: rgba(0, 255, 128, 0.2); /* light green glow */
+  color: #7fffd4; /* aqua-ish green */
+}
+
+/* Optional: make the dropdown open smoothly */
+.navbar-custom .dropdown-menu {
+  transition: all 0.25s ease;
+}
+
+    .hero {
+  height: 500px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.5); /* darker overlay for readability */
+  padding: 0 20px;
+}
+
+    /* Sections */
+    section{margin-top:22px;padding:28px;border-radius:12px;background:rgb(172, 225, 175);box-shadow:0 12px 32px rgba(9,30,45,0.04)}
+    h2{color:#3CB371}
+
+    /* Detailed virus card layout */
+    .profile-card{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:center;border-radius:12px;padding:16px}
+    .profile-card img{width:100%;height:100%;max-height:220px;object-fit:cover;border-radius:10px;box-shadow:0 8px 30px rgba(8,20,30,0.06)}
+    .profile-card .meta{font-size:14px;color:var(--muted);margin-bottom:8px}
+    .profile-card .title{font-weight:700;color:#98FB98;margin-bottom:6px}
+    .profile-card .detail-list{font-size:14px;color:#98FB98;margin-bottom:6px}
+    .profile-card .detail-list strong{color:#98FB98}
+
+    /* DNA / RNA color bars */
+    .card-dna{border-left:6px solid var(--dna-1);background:linear-gradient(180deg,#ffffff,#fbfeff)}
+    .card-rna{border-left:6px solid var(--rna-1);background:linear-gradient(180deg,#ffffff,#f7fff8)}
+
+    /* responsive: stack image above text on small screens */
+    @media(max-width:900px){
+      .profile-card{grid-template-columns:1fr;gap:12px}
+      .hero{grid-template-columns:1fr}
+    }
+
+     @media(max-width:600px){
+  section { padding: 20px 14px; }
+  .profile-card img { max-height: 180px; }
+  .carousel-caption { font-size: 0.9rem; }
+}
+
+    /* small accents */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.04);font-weight:600;color:#77DD77;font-size:13px}
+    .small-muted{color:var(--muted);font-size:14px}
+
+    html {
+  scroll-behavior: smooth;
+}
+
+/* ====== Section Background Colors ====== */
+#about {
+  background-color:#29AB87;
+  color: #ffffff;  /* changed to white */
+  padding: 60px 0;
+}
+
+#contact {
+  background-color: #ACE1AF;
+  color: #ffffff;  /* kept white */
+  padding: 60px 0;
+}
+
+#feedback {
+  background-color: #ACE1AF;
+  color: #ffffff;  /* kept white */
+}
+.logo{
+
+  color: #0b0b0b;
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+   <div class="d-flex align-items-center">
+  <a class="navbar-brand d-flex align-items-center" href="#">
+    <img src="images/logo virues.webp" alt="Vertex Systems Logo" height="40" class="me-2">
+    <span class="logo">Vertex Systems</span>
+  </a>
+</div>
+
+    
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        
+  <ul class="navbar-nav ms-auto me-3 align-items-lg-center">
+  <li class="nav-item">
+    <a class="nav-link" href="#hero">Home</a>
+  </li>
+
+  <a class="nav-link" href="#facts">Facts & Figures</a>
+<li class="nav-item">
+  <li class="nav-item">
+  <a class="nav-link" href="#virus-types">Types of Viruses</a>
+</li>
+
+  
+  <!-- DROPDOWN for TYPES -->
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#virus-types" id="typesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+      Types
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="typesDropdown">
+      <li><a class="dropdown-item" href="#dna-viruses">🧬 DNA Viruses</a></li>
+      <li><a class="dropdown-item" href="#rna-viruses">🧫 RNA Viruses</a></li>
+    </ul>
+  </li>
+
+  <li class="nav-item"><a class="nav-link" href="#yearwise">Year-wise Listing</a></li>
+  <li class="nav-item"><a class="nav-link" href="#viruses">Viruses</a></li>
+  <li class="nav-item"><a class="nav-link" href="#aboutus">About Us</a></li>
+</ul>
+</ul>
+ <div class="d-flex ms-2">
+   <a class="btn btn-light me-2" href="#contact"><i class="fa fa-
+    envelope me-1"></i> Contact</a>
+     <a class="btn btn-dark text-white" href="#viruses">Explore</a> </div>
+    </div>
+  </nav>
+
+  <main class="container container-narrow">
+
+
+<!-- Hero Section -->
+<section id="hero">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <img src="images/virues 4.jpg" class="d-block w-100" alt="Virus Image" style="height: 70vh; object-fit: cover;">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+          <h3 class="display-4 fw-bold text-success">What is a Virus?</h3>
+          <p class="lead text-light px-4">
+            Viruses are microscopic infectious agents made of genetic material (DNA or RNA) 
+            enclosed in a protein coat. They are not cells and cannot reproduce on their own; 
+            they must hijack the machinery of a living host cell to multiply.
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <img src="images/vaccine.webp" class="d-block w-100" alt="Vaccine Image" style="height: 70vh; object-fit: cover;">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+          <h3 class="display-4 fw-bold text-success">Prevention: The Power of Vaccines</h3>
+          <p class="lead text-light px-4">
+            Vaccines are one of the most effective tools against viral diseases. 
+            They train your immune system to recognize and fight a specific virus without causing illness, 
+            protecting you and your community through herd immunity.
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <img src="images/doctors 2.jpeg" class="d-block w-100" alt="Doctors Image" style="height: 70vh; object-fit: cover;">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+          <h3 class="display-4 fw-bold text-success">Treatment and Public Health</h3>
+          <p class="lead text-light px-4">
+            While antibiotics don't work against viruses, antiviral drugs can treat certain infections 
+            like the flu or HIV. Public health measures, hygiene, 
+            and medical care are essential for managing outbreaks and supporting patients.
+          </p>
+
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- Optional CSS for overlay effect -->
+<style>
+  #hero .carousel-caption {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 2rem;
+    border-radius: 10px;
+  }
+</style>
+
+ 
+
+   
+    <!-- FACTS -->
+    <section id="facts" data-aos="fade-up">
+      <h2>Facts & Figures</h2>
+      <div class="d-flex gap-3 flex-wrap">
+        <div class="p-3" style="background:#ffffff;border-radius:10px;min-width:180px;box-shadow:0 8px 22px rgba(9,30,45,0.04)">
+          <div style="font-size:20px;font-weight:800;color:#29AB87" id="c1">0</div>
+          <div class="small-muted">Estimated COVID-19 deaths (first 2 years)</div>
+        </div>
+        <div class="p-3" style="background:#ffffff;border-radius:10px;min-width:180px;box-shadow:0 8px 22px rgba(9,30,45,0.04)">
+          <div style="font-size:20px;font-weight:800;color:#29AB87" id="c2">0</div>
+          <div class="small-muted">Known virus types (estimate)</div>
+        </div>
+        <div class="p-3" style="background:#ffffff;border-radius:10px;min-width:180px;box-shadow:0 8px 22px rgba(9,30,45,0.04)">
+          <div style="font-size:20px;font-weight:800;color:#29AB87" id="c3">0</div>
+          <div class="small-muted">Major human vaccines developed</div>
+        </div>
+        <div class="p-3" style="background:#ffffff;border-radius:10px;min-width:180px;box-shadow:0 8px 22px rgba(9,30,45,0.04)">
+          <div style="font-size:20px;font-weight:800;color:#29AB87" id="c4">0</div>
+          <div class="small-muted">Research projects (sample)</div>
+        </div>
+      </div>
+    </section>
+
+   
+    <!-- 🔹 TYPES OF VIRUSES SECTION (place this right below "What Are Viruses") -->
+<section id="virus-types" class="py-5 text-center" style="background: linear-gradient(135deg, #3CB371, #3CB371); color: white;">
+  <div class="container">
+    <h1 class="fw-bold mb-3">Types of virues</h1>
+    <h2 class="fw-bold mb-4">Types of Viruses</h2>
+    <p class="lead mb-5">
+      Viruses are categorized based on their core genetic material — either <strong>DNA</strong> or <strong>RNA</strong>.
+      This classification determines their mutation rate, treatment methods, and vaccine development strategies.
+      They can be <em>single-stranded (ss)</em> or <em>double-stranded (ds)</em>, affecting how they replicate and evolve.
+    </p>
+
+    <!-- Cards linking to details -->
+    <div class="row justify-content-center">
+      <div class="col-md-4 mb-3">
+        <a href="#dna-viruses" class="text-decoration-none">
+          <div class="card shadow-lg border-0" style="background: #4F7942; color: rgb(255, 255, 255); transition: 0.3s;">
+            <div class="card-body">
+              <h4 class="fw-bold">🧬 DNA Viruses</h4>
+              <p>Click to explore viruses with DNA genetic material.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 mb-3">
+        <a href="#rna-viruses" class="text-decoration-none">
+          <div class="card shadow-lg border-0" style="background:#4F7942 ; color: rgb(255, 255, 255); transition: 0.3s;">
+            <div class="card-body">
+              <h4 class="fw-bold">🧫 RNA Viruses</h4>
+              <p>Click to explore viruses with RNA genetic material.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 🧬 DNA VIRUSES INFO SECTION -->
+<section id="dna-viruses" class="py-5 text-light" style="background: linear-gradient(120deg, #3CB371, #3CB371);">
+  <div class="container text-start">
+    <h3 class="fw-bold mb-3">DNA Viruses</h3>
+    <p class="lead">DNA viruses contain <strong>deoxyribonucleic acid (DNA)</strong> as their genetic material. They are usually more stable and mutate slowly compared to RNA viruses.</p>
+    <ul>
+      <li>🔹 Examples: Herpes simplex virus, Human papillomavirus (HPV), Hepatitis B, Epstein-Barr virus.</li>
+      <li>🔹 Most DNA viruses replicate in the nucleus of the host cell.</li>
+      <li>🔹 Vaccines often provide long-term protection because of their genetic stability.</li>
+    </ul>
+    <a href="#viruses" class="btn btn-dark mt-3">See DNA Virus Profiles ↓</a>
+  </div>
+</section>
+
+<!-- 🧫 RNA VIRUSES INFO SECTION -->
+<section id="rna-viruses" class="py-5 text-light" style="background: linear-gradient(120deg, #3CB371, #3CB371);">
+  <div class="container text-start">
+    <h3 class="fw-bold mb-3">RNA Viruses</h3>
+    <p class="lead">RNA viruses contain <strong>ribonucleic acid (RNA)</strong> as their genetic material. They tend to mutate faster, leading to frequent new strains.</p>
+    <ul>
+      <li>🔹 Examples: Influenza, HIV, SARS-CoV-2 (COVID-19), Polio, Hepatitis A and C.</li>
+      <li>🔹 Most RNA viruses replicate in the cytoplasm of the host cell.</li>
+      <li>🔹 High mutation rates make vaccine development more challenging.</li>
+    </ul>
+    <a href="#viruses" class="btn btn-dark mt-3">See RNA Virus Profiles ↓</a>
+  </div>
+
+</section>
+
+<!-- YEAR-WISE LISTING SECTION -->
+<section id="yearwise" class="py-5" data-aos="fade-up" style="background:linear-gradient(120deg,#051b0e,#0c3923);color:#e9fff1;">
+  <div class="container">
+    <h2 class="text-center mb-4 fw-bold" style="color:#8fffb8;">Year-wise Virus Discoveries</h2>
+
+    <div class="table-responsive shadow-lg rounded-4">
+      <table class="table table-dark table-hover align-middle mb-0" style="background:rgba(255,255,255,0.05);border-radius:15px;overflow:hidden;">
+        <thead style="background:linear-gradient(90deg,#0e7a38,#0f5230);color:#d9ffe7;">
+          <tr>
+            <th scope="col">Year</th>
+            <th scope="col">Virus Name</th>
+            <th scope="col">Type</th>
+            <th scope="col">Impact / Remark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="rna">
+            <td>1918</td>
+            <td><a href="https://en.wikipedia.org/wiki/Influenza_A_virus_subtype_H1N1" target="_blank" class="text-decoration-none text-info">Influenza (H1N1)</a></td>
+            <td><span class="badge bg-success">RNA</span></td>
+            <td>Global pandemic — millions affected</td>
+          </tr>
+          <tr class="rna">
+            <td>1956</td>
+            <td><a href="https://en.wikipedia.org/wiki/Rhinovirus" target="_blank" class="text-decoration-none text-info">Rhinovirus</a></td>
+            <td><span class="badge bg-success">RNA</span></td>
+            <td>Common cold virus identified</td>
+          </tr>
+          <tr class="dna">
+            <td>1965</td>
+            <td><a href="https://en.wikipedia.org/wiki/Hepatitis_B_virus" target="_blank" class="text-decoration-none text-info">Hepatitis B</a></td>
+            <td><span class="badge bg-light text-dark">DNA</span></td>
+            <td>Major liver disease cause discovered</td>
+          </tr>
+          <tr class="rna">
+            <td>1981</td>
+            <td><a href="https://en.wikipedia.org/wiki/HIV" target="_blank" class="text-decoration-none text-info">HIV / AIDS</a></td>
+            <td><span class="badge bg-success">RNA</span></td>
+            <td>Pandemic began — major health crisis</td>
+          </tr>
+          <tr class="rna">
+            <td>2019</td>
+            <td><a href="https://en.wikipedia.org/wiki/SARS-CoV-2" target="_blank" class="text-decoration-none text-info">SARS-CoV-2</a></td>
+            <td><span class="badge bg-success">RNA</span></td>
+            <td>COVID-19 pandemic</td>
+          </tr>
+          <tr class="dna">
+            <td>1996</td>
+            <td><a href="https://en.wikipedia.org/wiki/Herpes_simplex_virus" target="_blank" class="text-decoration-none text-info">Herpes simplex virus</a></td>
+            <td><span class="badge bg-light text-dark">DNA</span></td>
+            <td>Endemic — 64% of the global population</td>
+          </tr>
+          <tr class="dna">
+            <td>1907</td>
+            <td><a href="https://en.wikipedia.org/wiki/Human_papillomavirus" target="_blank" class="text-decoration-none text-info">HPV</a></td>
+            <td><span class="badge bg-light text-dark">DNA</span></td>
+            <td>Endemic — sexually transmitted infection globally</td>
+          </tr>
+          <tr class="dna">
+            <td>1964</td>
+            <td><a href="https://en.wikipedia.org/wiki/Epstein–Barr_virus" target="_blank" class="text-decoration-none text-info">EBV</a></td>
+            <td><span class="badge bg-light text-dark">DNA</span></td>
+            <td>Endemic — 90% of adult population worldwide</td>
+          </tr>
+          <tr class="rna">
+            <td>1909</td>
+            <td><a href="https://en.wikipedia.org/wiki/Poliovirus" target="_blank" class="text-decoration-none text-info">Poliomyelitis</a></td>
+            <td><span class="badge bg-success">RNA</span></td>
+            <td>Endemic — nearly eradicated</td>
+          </tr>
+          <tr class="rna">
+            <td>1973</td>
+            <td><a href="https://en.wikipedia.org/wiki/Hepatitis_A_virus" target="_blank" class="text-decoration-none text-info">Hepatitis A</a></td>
+            <td><span class="badge bg-success">RNA</span></td>
+            <td>Endemic — foodborne liver infection</td>
+          </tr>
+          <tr class="rna">
+            <td>1970</td>
+            <td><a href="https://en.wikipedia.org/wiki/Hepatitis_C_virus" target="_blank" class="text-decoration-none text-info">Hepatitis C</a></td>
+            <td><span class="badge bg-success">RNA</span></td>
+            <td>Endemic — chronic liver disease</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+    
+
+
+
+
+    <!-- DETAILED VIRUSES (All, color-coded, image + details) -->
+    <section id="viruses" data-aos="fade-up">
+      <h2>Detailed Virus Profiles</h2>
+
+      <!-- DNA: Herpes Simplex -->
+      <div class="profile-card card-dna mb-3" data-aos="fade-right">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/Herpes simplex.jpeg" alt="Herpes Simplex microscopic">
+        </div>
+        <div>
+          <div class="title">Herpes Simplex Virus (HSV)</div>
+          <div class="meta">DNA virus — double-stranded (dsDNA) • lifelong infection/latency</div>
+          <ul class="detail-list">
+            <li><strong>Year Originated:</strong> Ancient (documented historically)</li>
+            <li><strong>Location of Origin:</strong> Widespread / co-evolved with humans</li>
+            <li><strong>Spread of Virus/Disease:</strong> Direct contact with lesions or infected secretions; causes oral/genital lesions; establishes latency in nerve ganglia</li>
+            <li><strong>Precautions required:</strong> Avoid contact during outbreaks, barrier protection, antiviral therapy during symptomatic periods</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Herpes Simplex Virus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=Global&t=&z=2&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">HSV infections are common worldwide and frequently recur due to latent reactivation.</p>
+        </div>
+      </div>
+
+      <!-- DNA: Human Papillomavirus -->
+      <div class="profile-card card-dna mb-3" data-aos="fade-right" data-aos-delay="50">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/hpv.jpeg" alt="HPV microscopic">
+        </div>
+        <div>
+          <div class="title">Human Papillomavirus (HPV)</div>
+          <div class="meta">DNA virus — double-stranded (dsDNA) • many genotypes</div>
+          <ul class="detail-list">
+            <li><strong>Year Originated:</strong> Ancient / endemic</li>
+            <li><strong>Location of Origin:</strong> Global</li>
+            <li><strong>Spread:</strong> Skin-to-skin and sexual contact; some high-risk strains linked to cancers</li>
+            <li><strong>Precautions:</strong> HPV vaccination, safe sexual practices, cervical screening</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Human Papillomavirus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=Global&t=&z=2&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">Vaccination has dramatically reduced high-risk HPV prevalence where implemented.</p>
+        </div>
+      </div>
+
+      <!-- DNA: Epstein-Barr Virus -->
+      <div class="profile-card card-dna mb-3" data-aos="fade-right" data-aos-delay="100">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/epstein_barr.webp" alt="Epstein-Barr Virus">
+        </div>
+        <div>
+          <div class="title">Epstein-Barr Virus (EBV)</div>
+          <div class="meta">DNA virus — double-stranded (dsDNA)</div>
+          <ul class="detail-list">
+            <li><strong>Year Discovered:</strong> 1964</li>
+            <li><strong>Location of Origin:</strong> Global</li>
+            <li><strong>Spread:</strong> Primarily via saliva; causes infectious mononucleosis; associated with some lymphomas and nasopharyngeal carcinoma</li>
+            <li><strong>Precautions:</strong> Avoid sharing utensils during acute illness; monitoring in immunocompromised</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Epstein–Barr Virus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=Africa&t=&z=3&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">EBV infects most people by adulthood and usually causes mild disease in childhood.</p>
+        </div>
+      </div>
+
+      <!-- DNA: Hepatitis B -->
+      <div class="profile-card card-dna mb-3" data-aos="fade-right" data-aos-delay="150">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/Hepatitis-B-.jpg" alt="Hepatitis B microscopic">
+        </div>
+        <div>
+          <div class="title">Hepatitis B (HBV)</div>
+          <div class="meta">Partially double-stranded DNA virus</div>
+          <ul class="detail-list">
+            <li><strong>Year Identified:</strong> 1965</li>
+            <li><strong>Location of Origin:</strong> Global</li>
+            <li><strong>Spread:</strong> Bloodborne, sexual, vertical transmission from mother to child</li>
+            <li><strong>Precautions:</strong> Universal vaccination, safe blood practices, perinatal prophylaxis</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Hepatitis B Virus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=Asia&t=&z=3&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">HBV remains a major cause of chronic liver disease where vaccination is not universal.</p>
+        </div>
+      </div>
+
+      <!-- RNA: Influenza -->
+      <div class="profile-card card-rna mb-3" data-aos="fade-left" data-aos-delay="20">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/influenza-rsv-eu.jpg" alt="Influenza microscopic">
+        </div>
+        <div>
+          <div class="title">Influenza</div>
+          <div class="meta">RNA virus (single-stranded) — multiple subtypes (e.g., H1N1, H3N2)</div>
+          <ul class="detail-list">
+            <li><strong>Year Originated:</strong> Documented historically (pandemics e.g., 1918)</li>
+            <li><strong>Location of Origin:</strong> Various zoonotic sources</li>
+            <li><strong>Spread:</strong> Respiratory droplets and aerosols; seasonal epidemics; occasional pandemics</li>
+            <li><strong>Precautions:</strong> Annual vaccination, hand hygiene, masks in high-risk settings, early antivirals for high-risk individuals</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Influenza Virus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=New%20York%20USA&t=&z=5&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">Influenza’s antigenic drift and shift drive seasonal updates and rare pandemics.</p>
+        </div>
+      </div>
+
+      <!-- RNA: Rhinovirus -->
+      <div class="profile-card card-rna mb-3" data-aos="fade-left" data-aos-delay="60">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/Screenshot (83).png" alt="Rhinovirus / common cold">
+        </div>
+        <div>
+          <div class="title">Rhinoviruses (Common Cold)</div>
+          <div class="meta">RNA virus (single-stranded)</div>
+          <ul class="detail-list">
+            <li><strong>Year Identified:</strong> 1956 (rhinovirus identified)</li>
+            <li><strong>Location:</strong> Global</li>
+            <li><strong>Spread:</strong> Respiratory droplets and contact; 100s of serotypes</li>
+            <li><strong>Precautions:</strong> Hand hygiene, respiratory etiquette, stay home when symptomatic</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Rhinovirus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=Global&t=&z=2&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">Rhinoviruses cause most common colds and are highly prevalent.</p>
+        </div>
+      </div>
+
+      <!-- RNA: Polio -->
+      <div class="profile-card card-rna mb-3" data-aos="fade-left" data-aos-delay="100">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/polio.jpg" alt="Poliovirus">
+        </div>
+        <div>
+          <div class="title">Poliovirus</div>
+          <div class="meta">RNA virus (single-stranded)</div>
+          <ul class="detail-list">
+            <li><strong>Year (notable epidemic):</strong> 1916 (major epidemics)</li>
+            <li><strong>Location (notable):</strong> New York City, USA (1916)</li>
+            <li><strong>Spread:</strong> Fecal-oral route; can cause paralytic poliomyelitis</li>
+            <li><strong>Precautions:</strong> Vaccination (inactivated/oral), sanitation, surveillance</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Poliovirus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=New%20York%20City%20USA&t=&z=6&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">Global immunization campaigns have nearly eradicated polio in most regions.</p>
+        </div>
+      </div>
+
+      <!-- RNA: Hepatitis A -->
+      <div class="profile-card card-rna mb-3" data-aos="fade-left" data-aos-delay="140">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/1140-hepatitis-a.jpg" alt="Hepatitis A">
+        </div>
+        <div>
+          <div class="title">Hepatitis A</div>
+          <div class="meta">RNA virus (single-stranded)</div>
+          <ul class="detail-list">
+            <li><strong>Year Identified:</strong> Recognized as distinct by the 1970s (virus characterized later)</li>
+            <li><strong>Spread:</strong> Fecal-oral route (contaminated food/water)</li>
+            <li><strong>Precautions:</strong> Vaccination, safe food/water, hand hygiene</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Hepatitis A Virus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=India&t=&z=5&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">Hepatitis A causes acute hepatitis and rarely becomes chronic.</p>
+        </div>
+      </div>
+
+      <!-- RNA: Hepatitis C -->
+      <div class="profile-card card-rna mb-3" data-aos="fade-left" data-aos-delay="180">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/hepatitisc.webp" alt="Hepatitis C">
+        </div>
+        <div>
+          <div class="title">Hepatitis C</div>
+          <div class="meta">RNA virus (single-stranded)</div>
+          <ul class="detail-list">
+            <li><strong>Year Identified:</strong> 1989</li>
+            <li><strong>Spread:</strong> Bloodborne transmission; can cause chronic liver disease</li>
+            <li><strong>Precautions:</strong> Blood screening, safe injection practices, direct-acting antivirals</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of Hepatitis C Virus on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=Egypt&t=&z=5&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">Modern antivirals can cure most hepatitis C infections.</p>
+        </div>
+      </div>
+
+      <!-- RNA: HIV / AIDS -->
+      <div class="profile-card card-rna mb-3" data-aos="fade-left" data-aos-delay="220">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/What-causes-AIDS-and-HIV.jpg" alt="HIV microscopic">
+        </div>
+        <div>
+          <div class="title">HIV / AIDS</div>
+          <div class="meta">RNA retrovirus (single-stranded)</div>
+          <ul class="detail-list">
+            <li><strong>Year Recognized:</strong> 1981 (pandemic recognized)</li>
+            <li><strong>Likely Origin:</strong> West Africa (zoonotic transfer from chimpanzees)</li>
+            <li><strong>Spread:</strong> Blood, sexual contact, vertical transmission</li>
+            <li><strong>Precautions:</strong> Safe sex, clean needles, antiretroviral therapy, PrEP for prevention</li>
+          <p class="small text-muted mt-2 mb-1">Origin of HIV / AIDS on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=West%20Africa&t=&z=5&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">Antiretroviral therapy has transformed HIV into a manageable chronic condition for many.</p>
+        </div>
+      </div>
+
+      <!-- RNA: H1N1 (2009) -->
+      <div class="profile-card card-rna mb-3" data-aos="fade-left" data-aos-delay="260">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/swine-flu.webp" alt="H1N1 swine flu">
+        </div>
+        <div>
+          <div class="title">Influenza H1N1 (2009)</div>
+          <div class="meta">RNA virus (single-stranded)</div>
+          <ul class="detail-list">
+            <li><strong>Year:</strong> 2009–2010</li>
+            <li><strong>Location of Origin:</strong> Mexico (initial reports)</li>
+            <li><strong>Spread:</strong> Respiratory transmission; pandemic strain affecting younger populations</li>
+            <li><strong>Precautions:</strong> Vaccination targeting circulating strains, surveillance</li>
+          </ul>
+          <p class="small text-muted mt-2 mb-1">Origin of H1N1 (2009 Swine Flu) on Map:</p>
+<div style="margin-top:5px; border-radius:10px; overflow:hidden;">
+  <iframe 
+    src="https://maps.google.com/maps?q=Mexico&t=&z=6&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="150" style="border:0;">
+  </iframe>
+</div>
+
+          <p class="small-muted">The 2009 H1N1 pandemic highlighted the importance of global surveillance systems.</p>
+        </div>
+      </div>
+
+      <!-- RNA: SARS-CoV-2 -->
+      <div class="profile-card card-rna mb-3" data-aos="fade-left" data-aos-delay="300">
+        <div>
+          <!-- 🔹 Virus Image -->
+          <img src="images/covid.jpg" alt="SARS-CoV-2">
+        </div>
+        <div>
+          <div class="title">SARS-CoV-2 (COVID-19)</div>
+          <div class="meta">RNA virus (single-stranded)</div>
+          <ul class="detail-list">
+            <li><strong>Year of Emergence:</strong> 2019</li>
+            <li><strong>Location:</strong> Wuhan, China (first reported)</li>
+            <li><strong>Spread:</strong> Respiratory droplet and aerosol transmission; global pandemic</li>
+            <li><strong>Precautions:</strong> Vaccination, masks in high-risk settings, ventilation, testing and isolation</li>
+          </ul>
+           <!-- Embedded Map for Origin -->
+  <div style="margin-top:10px; border-radius:10px; overflow:hidden;">
+    <iframe 
+      src="https://maps.google.com/maps?q=Wuhan%20China&t=&z=6&ie=UTF8&iwloc=&output=embed"
+      width="100%" height="150" style="border:0;">
+    </iframe>
+  </div>
+</div>
+          <p class="small-muted">SARS-CoV-2 caused a global public health emergency and drove rapid vaccine development.</p>
+        </div>
+      </div>
+
+    </section>
+
+   <section id="aboutus" class="py-5" data-aos="fade-up" style="background:linear-gradient(120deg,#2ECC71,#3CB3);color:#0B1D13;">
+  <div class="container">
+    <h2 class="text-center mb-4 fw-bold" style="color:#8fffb8;">About Us</h2>
+    <p class="lead text-center mx-auto" style="max-width:800px;">
+      <strong>Vertex Systems</strong> is a digital health research organization dedicated to educating 
+      the public about viruses, diseases, and prevention. Our mission is to make reliable information 
+      accessible through interactive visuals and data-driven facts. We collaborate with healthcare 
+      experts to bring authentic and updated virus information online.
+    </p>
+  </div>
+</section>
+
+   <!-- CONTACT -->
+<section id="contact" data-aos="fade-up" class="py-5">
+  <div class="container">
+    <h2>Contact & Feedback</h2>
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <p class="small-muted">
+          Vertex Systems — Office (Headquarters)<br>
+          Address: 123 Health Avenue, Karachi, Pakistan (sample). 
+          Email: <a href="mailto:info@vertexsystems.example">info@vertexsystems.example</a>
+        </p>
+
+        <!-- Google map embed (online) -->
+        <div style="border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(9,30,45,0.06)">
+          <iframe src="https://maps.google.com/maps?q=Karachi%20Pakistan&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="260" style="border:0;"></iframe>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <form id="feedbackForm" class="row g-2">
+          <div class="col-12"><input id="fbName" class="form-control" placeholder="Your name" required></div>
+          <div class="col-12"><input id="fbEmail" type="email" class="form-control" placeholder="Email" required></div>
+          <div class="col-12"><textarea id="fbMessage" class="form-control" rows="4" placeholder="Your feedback..." required></textarea></div>
+          <div class="col-12"><button class="btn btn-primary" type="submit">Send Feedback</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- FOOTER -->
+<footer class="text-light pt-5 pb-3" style="background-color: #0b0b0b;">
+  <div class="container">
+    <div class="row">
+      <!-- Logo & Slogan -->
+      <div class="col-md-3 mb-4">
+        <h4 class="fw-bold"><script src="logo virues.webp"></script></h4>
+        <p class="small text-secondary">vertexsystems</p>
+      </div>
+
+      <!-- Column 1 -->
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-bold mb-3">PRODUCTS</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Weebly Themes</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Pre-sale FAQs</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Submit a Ticket</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-bold mb-3">SERVICES</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Theme Tweak</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Custom Work</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Integrations</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-bold mb-3">SUPPORT</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Showcase</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">WidgetKit</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Support</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4 -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-bold mb-3">COMPANY</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">About Us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Affiliates</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Resources</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr style="border-color: #333;">
+
+    <!-- Bottom Section -->
+    <div class="text-center">
+      <div class="mb-3">
+        <a href="#" class="text-secondary me-3"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="text-secondary me-3"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="text-secondary me-3"><i class="fab fa-rss"></i></a>
+        <a href="#" class="text-secondary me-3"><i class="fab fa-google-plus-g"></i></a>
+        <a href="#" class="text-secondary"><i class="fab fa-flickr"></i></a>
+      </div>
+      <p class="small text-secondary mb-0">&copy; <span id="year"></span> Vertex Systems. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration:700, once:true });
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // simple counters (animate when #facts visible)
+    function runCounter(elId, target, duration=1500){
+      const el = document.getElementById(elId); if(!el) return;
+      let start = 0; const stepTime = Math.max(10, Math.floor(duration/ (target/20 || 1)));
+      const step = Math.max(1, Math.floor(target / (duration/stepTime)));
+      const iv = setInterval(()=>{ start += step; if(start>=target){ el.textContent = target.toLocaleString(); clearInterval(iv) } else el.textContent = start.toLocaleString(); }, stepTime);
+    }
+    const factsSection = document.getElementById('facts');
+    if(factsSection){
+      const obs = new IntersectionObserver((entries, o)=>{ if(entries[0].isIntersecting){ runCounter('c1',15000000); runCounter('c2',200); runCounter('c3',50); runCounter('c4',100); o.disconnect(); } },{threshold:0.25});
+      obs.observe(factsSection);
+    }
+
+    // feedback: localStorage
+    const form = document.getElementById('feedbackForm');
+    form?.addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('fbName').value.trim();
+      const email = document.getElementById('fbEmail').value.trim();
+      const msg = document.getElementById('fbMessage').value.trim();
+      const list = JSON.parse(localStorage.getItem('vs_feedback')||'[]');
+      list.unshift({name,email,msg,ts:Date.now()});
+      localStorage.setItem('vs_feedback', JSON.stringify(list));
+      alert('Thanks — your feedback is saved locally.');
+      form.reset();
+    });
+
+  </script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+  const counters = [10000000, 20000, 150, 500];
+  const ids = ['c1','c2','c3','c4'];
+  ids.forEach((id, i) => {
+    let el = document.getElementById(id);
+    let target = counters[i];
+    let count = 0;
+    let step = target / 100;
+    let interval = setInterval(() => {
+      count += step;
+      if(count >= target) { count = target; clearInterval(interval); }
+      el.innerText = Math.floor(count).toLocaleString();
+    }, 30);
+  });
+</script>
+
+
+
+<script>
+
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+</script>
+
+<script>
+// Animate numbers in Facts & Figures
+function animateCounter(id, target, speed = 40) {
+  const element = document.getElementById(id);
+  let count = 0;
+  const increment = Math.ceil(target / 100);
+
+  const interval = setInterval(() => {
+    count += increment;
+    if (count >= target) {
+      count = target;
+      clearInterval(interval);
+    }
+    element.textContent = count.toLocaleString();
+  }, speed);
+}
+
+// Call animations when the page loads
+window.addEventListener("load", () => {
+  animateCounter("c1", 6000000); // COVID deaths
+  animateCounter("c2", 32000);   // Virus types
+  animateCounter("c3", 20);      // Vaccines developed
+  animateCounter("c4", 1500);    // Research projects
+});
+</script>
+
+  ...
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Your new counter animation -->
+  <script>
+    // (paste the script above here)
+  </script>
+</body>
+</html>
+
+</body>
+</html>
